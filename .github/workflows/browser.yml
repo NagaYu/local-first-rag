@@ -1,0 +1,35 @@
+name: Browser (real model)
+
+# Runs the real, end-to-end Playwright suite: it downloads the actual
+# embedding model over the network, indexes real documents, and verifies
+# search quality and reload-persistence in a real Chromium instance.
+# This is slow (model download + WASM/WebGPU init) and not something every
+# PR should have to wait on, so it's kept off the `pull_request` trigger and
+# instead runs once per day plus on-demand via workflow_dispatch, and always
+# after a merge to main so regressions surface within a day rather than only
+# at release time.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser tests (real Chromium, real model)
+        run: pnpm test:browser

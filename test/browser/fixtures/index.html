@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>local-first-rag test harness</title>
+    <script type="importmap">%%IMPORT_MAP%%</script>
+  </head>
+  <body>
+    <p>local-first-rag Playwright test harness — not a real app.</p>
+    <script type="module">
+      import { createLocalIndex } from '/dist/index.js';
+
+      window.createLocalIndex = createLocalIndex;
+      window.__ready = true;
+    </script>
+  </body>
+</html>

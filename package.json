@@ -1,0 +1,86 @@
+{
+  "name": "local-first-rag",
+  "version": "0.1.0",
+  "description": "Local-first semantic search for the browser: chunk, embed, and query your own text entirely client-side, with Transformers.js and a local vector store. No server, no accounts, no network calls.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pretest:browser": "pnpm build",
+    "test:browser": "playwright test",
+    "example:notes-app": "pnpm --filter local-first-rag-notes-app-example dev",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "rag",
+    "semantic-search",
+    "vector-search",
+    "webgpu",
+    "on-device-ai",
+    "local-first",
+    "embeddings",
+    "transformers-js"
+  ],
+  "author": "NagaYu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NagaYu/local-first-rag.git"
+  },
+  "homepage": "https://github.com/NagaYu/local-first-rag#readme",
+  "bugs": {
+    "url": "https://github.com/NagaYu/local-first-rag/issues"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.2",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "fake-indexeddb": "^6.2.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.9"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "onnxruntime-node",
+      "protobufjs",
+      "sharp"
+    ]
+  }
+}

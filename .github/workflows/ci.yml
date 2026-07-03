@@ -1,0 +1,33 @@
+name: CI
+
+# Fast feedback on every PR: lint, typecheck, build, and the mocked-embedding
+# unit suite. None of this downloads the real embedding model, so it stays
+# fast enough to block merges. The real-model Playwright suite (browser.yml)
+# is intentionally NOT run here — it downloads an actual ONNX model over the
+# network and is slow and occasionally flaky in CI runners, so it runs on a
+# separate, less frequent trigger instead of gating every commit.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
