@@ -1,5 +1,7 @@
 # local-first-rag
 
+> Member of the local-first suite: an in-browser semantic search library. See the suite core ([local-first-llm](https://github.com/NagaYu/local-first-llm)) for the suite map.
+
 [![CI](https://github.com/NagaYu/local-first-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/local-first-rag/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/local-first-rag.svg)](https://www.npmjs.com/package/local-first-rag)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
@@ -119,6 +121,18 @@ General-purpose vector databases (Pinecone, Weaviate, Qdrant, Faiss) solve a dif
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Local-first suite
+
+This repository is a member of the local-first suite.
+
+- Suite core: [local-first-llm](https://github.com/NagaYu/local-first-llm)
+- Full list of suite repositories and their roles: [Suite map](https://github.com/NagaYu/local-first-llm#suite-map)
+
+Related (not part of the suite):
+
+- [local-first-rag-apple](https://github.com/NagaYu/local-first-rag-apple) — a derivative of this library for Apple platforms.
+- [local-rag-packer-demo](https://github.com/NagaYu/local-rag-packer-demo) — a companion demo.
 
 ## License
 
